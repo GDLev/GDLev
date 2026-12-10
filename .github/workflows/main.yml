@@ -1,0 +1,42 @@
+name: Render profile
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [pixel-art]
+    paths:
+      - '.github/workflows/main.yml'
+      - 'scripts/**'
+      - 'assets/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-profile
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+
+      - name: Render SVG panels and README
+        run: python3 scripts/profile.py "${{ github.repository_owner }}" dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md dist
+          if ! git diff --cached --quiet; then
+            git commit -m "Render profile"
+            git pull --rebase
+            git push
+          fi
