@@ -26,7 +26,7 @@ rect,path,polygon{shape-rendering:crispEdges}
 <text x="26" y="348" font-size="14.3" font-weight="400" class="dim" text-anchor="start" font-style="italic">Enhance your screenshots with previews,</text><text x="26" y="363" font-size="14.3" font-weight="400" class="dim" text-anchor="start" font-style="italic">sounds, and an in-game gallery!</text>
 <line x1="26" y1="404" x2="294" y2="404" stroke="#e1dcea"/>
 <text x="26" y="424" font-size="13.0" font-weight="800" class="pink" text-anchor="start" letter-spacing="2">HOLO RARE</text>
-<text x="294" y="424" font-size="13.0" font-weight="700" class="dim" text-anchor="end" letter-spacing="1.5">2/6</text>
+<text x="294" y="424" font-size="13.0" font-weight="700" class="dim" text-anchor="end" letter-spacing="1.5">2/7</text>
 <rect x="156" y="417" width="8" height="8" fill="#2f9fd0"/>
 
 <clipPath id="clipR1"><path d="M6 0H314v2h2v2h2v2h2V444h-2v2h-2v2h-2v2H6v-2h-2v-2h-2v-2h-2V6h2v-2h2v-2h2v-2Z"/></clipPath>
